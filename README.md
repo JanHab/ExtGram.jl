@@ -4,7 +4,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/JanHab/ExtGram.jl/documentation.yml?label=build)](https://github.com/JanHab/ExtGram.jl/actions)
 [![GitLab Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/JanHab/ExtGram.jl/releases/tag/v1.0.1)
 [![License](https://img.shields.io/badge/license-CCBY4.0-blue)](https://github.com/JanHab/ExtGram.jl/blob/main/LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18998361.svg)](https://doi.org/10.5281/zenodo.18998361)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25043911.svg)](https://doi.org/10.5281/zenodo.25043911)
 
 *A discontinuous Galerkin implementation of the extended Gramian closure for moment equations with Trixi.jl.*
 
@@ -125,12 +125,12 @@ If you use the implementations provided here, please also cite this repository a
                   Geratz, Matthias and
                   Torrilhon, Manuel},
   title        = {ExtGram.jl},
-  month        = mar,
+  month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {1.0.0},
-  doi          = {10.5281/zenodo.18998361},
-  url          = {https://doi.org/10.5281/zenodo.18998361},
+  version      = {1.1.0},
+  doi          = {10.5281/zenodo.25043911},
+  url          = {https://doi.org/10.5281/zenodo.25043911},
 }
 ```
 
