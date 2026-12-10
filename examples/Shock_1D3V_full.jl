@@ -24,7 +24,7 @@ slab_geometry = false
 
 angles = get(FullAngles, "M$(M)_$(angle_name)", nothing)
 if angles === nothing
-    error("Invalid angle_name: $angle_name. Must be one of \"Max\", \"Arc\", \"Con\".")
+    error("Invalid angle_name: $angle_name. Must be \"MinCond\".")
 end
 theta = [angles[i][1] for i in 1:length(angles)]
 phi = [angles[i][2] for i in 1:length(angles)]
