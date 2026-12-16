@@ -152,3 +152,7 @@ If you use the implementations provided here, please also cite this repository a
   - ACoM - Applied and Computational Mathematics
   - RWTH Aachen University
   - [mt@acom.rwth-aachen.de](mailto:mt@acom.rwth-aachen.de)
+
+## Disclaimer
+
+Everything is provided as is and without warranty. Use at your own risk!
