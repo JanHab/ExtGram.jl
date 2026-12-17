@@ -25,7 +25,7 @@ const v3_R = 0.0
 const ρR   = 1.0
 const θ0   = 1.0        # temperature on both sides, θ = T
 const Kn   = parse(Float64, ARGS[1])        # 0.2 or 1.0
-const tend = 15.0
+const tend = 0.3
 const x0, x1, nx = -2.0, 2.0, parse(Int, ARGS[3])     # double nx once to check grid convergence
 const umax, nu    = 10.0, parse(Int, ARGS[4])         # double nu once to check velocity-grid convergence
 
