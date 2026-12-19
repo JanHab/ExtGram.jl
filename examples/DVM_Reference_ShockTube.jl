@@ -16,12 +16,13 @@ const t_loaded = time()     # packages loaded
 
 # ---------------- case parameters ----------------
 const ρL   = parse(Float64, ARGS[2])        # 7.0 or 30.0
+const w_velocity = 0.5
 const v1_L = 0.0
-const v2_L = 0.0
+const v2_L = w_velocity
 const v3_L = 0.0
 const v1_R = 0.0
 const v2_R = 0.0
-const v3_R = 0.0
+const v3_R = w_velocity
 const ρR   = 1.0
 const θ0   = 1.0        # temperature on both sides, θ = T
 const Kn   = parse(Float64, ARGS[1])        # 0.2 or 1.0
@@ -42,7 +43,7 @@ gas = Gas(Kn = Kn, Ma = 0.0, Pr = 1.0, K = 0.0, γ = 5/3,
 # ---- velocity space ----
 # c1 needs the wide, fine grid; c2, c3 carry no drift and θ ≤ 1.5, so ±6 with ~32-48 points suffices
 ps = PSpace1D(x0, x1, nx, 1)
-nv, nw = 32, 32 # 64, 64
+nv, nw = nu, nu # ? 32, 32 # 64, 64
 vs = VSpace3D(-umax, umax, nu, -6.0, 6.0, nv, -6.0, 6.0, nw)
 
 # ---- initial condition: prim = [ρ, v1, v2, v3, λ] ----
@@ -71,6 +72,7 @@ function run!(ks)
         evolve!(ks, ctr, face, dt)
         update!(ks, ctr, face, dt, res)
         t += dt
+        println("t = $(round(t, digits=4)), dt = $(round(dt, digits=4)), res = $(round.(res, digits=4))")
     end
     return ctr
 end
@@ -92,13 +94,14 @@ for i in 1:ks.ps.nx
     f = ctr[i].f
     P300 = mom(3,0,0,f) - 3 * v1 * mom(2,0,0,f) + 2 * ρ * v1^3
     P120 = mom(1,2,0,f) - v1 * mom(0,2,0,f)
-    qx = 1/2 * P300 + P120
+    p12 = mom(1,1,0,f) - ρ * v1 * v2
+    p13 = mom(1,0,1,f) - ρ * v1 * v3
+    p23 = mom(0,1,1,f) - ρ * v2 * v3
 
     # e.g. U500, U320, U140, U122 for the M = 4 closure target
-    out[i, :] = [ks.ps.x[i], ρ, v1, θ, ρ * θ, qx,
-                 mom(5,0,0,f), mom(3,2,0,f), mom(1,4,0,f), mom(1,2,2,f)]
+    out[i, :] = [ks.ps.x[i], ρ, v1, v2, v3, θ, ρ * θ, p12, p13, p23]
 end
-writedlm("out/Reference/bgk_3V_rhoL$(ρL)_Kn$(Kn)_nx$(nx)_nu$(nu).csv", out, ',')
+writedlm("out/Reference/bgk_3Vfull_rhoL$(ρL)_Kn$(Kn)_nx$(nx)_nu$(nu).csv", out, ',')
 
 # ---------------- run-time log ----------------
 # One row per run is appended to a shared CSV, so a parameter sweep (slurm/reference.py) ends up in one table.

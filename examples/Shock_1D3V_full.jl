@@ -31,8 +31,9 @@ phi = [angles[i][2] for i in 1:length(angles)]
 
 equations = GramianMomentEquations1D3V(M, Kn, "ExtGram", slab_geometry=slab_geometry, theta=theta, phi=phi)
 
-f_left = Maxwellian1D3V(7.0, (0.0, 0.0, 0.0), 1.0)
-f_right = Maxwellian1D3V(1.0, (0.0, 0.0, 0.0), 1.0)
+w = 0.5
+f_left = Maxwellian1D3V(7.0, (0.0, w, 0.0), 1.0)
+f_right = Maxwellian1D3V(1.0, (0.0, 0.0, w), 1.0)
 
 initial_condition = InitialConditionsShockTube1D3V(
     f_left, # Density, velocity, temperature
@@ -46,7 +47,7 @@ basis = LobattoLegendreBasis(polydeg)
 # shock capturing
 indicator_sc = IndicatorHennemannGassner(
     equations, basis,
-    variable = (u, eqns)->u[1]*u[5] # * Placeholder for the moment
+    variable = (u, eqns)->u[2]^2/u[1]
 )
 
 volume_integral = VolumeIntegralShockCapturingHG(
@@ -76,7 +77,7 @@ alive_callback = AliveCallback(analysis_interval=100)
 summary_callback = SummaryCallback()
 stepsize_callback = StepsizeCallback(cfl=cfl)
 
-name = "1D3V/1D3Vfull_ShockTube/1D3V_M$(M)_closure$(closure)_Kn$(Kn)_source$(source_string)_angle_name$(angle_name)"
+name = "1D3V/1D3Vfull_ShockTube/1D3V_M$(M)_closure$(closure)_Kn$(Kn)_source$(source_string)_angle_name$(angle_name)_w$(w)"
 save_solution_cons = SaveTriangulationCallback(
     time_interval=tspan[2]/time_interval,
     save_initial_solution=true,
